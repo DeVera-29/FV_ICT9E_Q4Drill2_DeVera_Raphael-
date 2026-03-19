@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Heat Index Checker</title>
+    <style>
+        
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background: linear-gradient(135deg, #1a2a6c, #2a4858); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #fff;
+        }
+
+        .container { 
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            width: 93%;
+            max-width: 378px; 
+            padding: 30px; 
+            border-radius: 16px; 
+            border: 2px solid #f5b428;
+            box-shadow: 0 10px 30px rgba(23, 23, 23, 0.5);
+            text-align: center;
+        }
+
+        h2 { 
+            color: #fab92e; 
+            margin-top: 0;
+            letter-spacing: 2px;
+            border-bottom: 2px solid #fdbb2d;
+            padding-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        input { 
+            width: 100%; 
+            margin-bottom: 20px; 
+            padding: 12px;
+            border-radius: 5px; 
+            border: none;
+            outline: none;
+            background: #f4f4f4;
+            box-sizing: border-box; 
+        }
+
+        button { 
+            width: 100%; 
+            padding: 12px; 
+            cursor: pointer; 
+            background: #fbba2f; 
+            color: #192a71; 
+            border: none; 
+            border-radius: 5px; 
+            font-weight: bold;
+            font-size: 1rem;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background: #e0a824;
+            transform: translateY(-2px);
+        }
+
+        .btn-toggle {
+            background: transparent;
+            color: #fdbb2d;
+            border: 1px solid #fdbe37;
+            margin-bottom: 20px;
+            font-size: 0.8rem;
+            padding: 8px;
+        }
+
+        #instructions { 
+            display: none; 
+            background: rgba(17, 17, 17, 0.3); 
+            padding: 15px; 
+            margin-bottom: 20px; 
+            border-radius: 5px;
+            font-size: 0.85em;
+            color: #e0dfdf;
+            border-left: 4px solid #f7bd41;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Heat Checker</h2>
+    
+    <button class="btn-toggle" onclick="toggleInstructions()">Show/Hide Instructions</button>
+    
+    <div id="instructions">
+        <strong>Instructions:</strong><br>
+        Enter the current temperature and relative humidity to determine the heat index and safety level.
+    </div>
+
+    <label>Temperature (°C)</label>
+    <input type="number" id="temp" placeholder="Enter Temp...">
+
+    <label>Humidity (%)</label>
+    <input type="number" id="humidity" placeholder="Enter Humidity...">
+
+    <button onclick="calculateHeatIndex()">Check Status</button>
+</div>
+
+<script>
+    function toggleInstructions() {
+        const info = document.getElementById('instructions');
+        info.style.display = (info.style.display === "block") ? "none" : "block";
+    }
+
+    function calculateHeatIndex() {
+        const T = parseFloat(document.getElementById('temp').value);
+         const H = parseFloat(document.getElementById('humidity').value);
+
+        if (isNaN(T) || isNaN(H)) {
+            alert("Please enter valid numbers.");
+            return;
+        }
+
+        const heatIndex = T + (0.33 * H) - 4;
+        let status = "";
+
+        switch (true) {
+            case (heatIndex <= 27):
+                status = "Comfortable / Cool";
+                break;
+            case (heatIndex >= 28 && heatIndex <= 32):
+                status = "Warm";
+                break;
+            case (heatIndex >= 33 && heatIndex <= 37):
+                status = "Hot";
+                break;
+            case (heatIndex >= 38 && heatIndex <= 41):
+                status = "Very Hot";
+                break;
+            case (heatIndex >= 42):
+                status = "Extreme Heat";
+                break;
+            default:
+                status = "Unknown";
+        }
+
+        alert(`Heat Index: ${heatIndex.toFixed(1)}°C\nStatus: ${status}`);
+    }
+</script>
+
+</body>
+</html>
